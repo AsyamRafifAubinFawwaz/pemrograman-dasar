@@ -3,10 +3,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama  = trim($_POST['nama'] ?? "");
     $pesan = trim($_POST['pesan'] ?? "");
 
-    // ... validasi nama dan pesan (wajib, panjang dibatasi) ...
-
     if (empty($errors)) {
-        // | dan baris baru dibuang agar format file tidak rusak
         $namaAman  = str_replace(["|", "\r", "\n"], " ", $nama);
         $pesanAman = str_replace(["|", "\r", "\n"], " ", $pesan);
         $baris = date("d/m/Y H:i")
@@ -36,7 +33,6 @@ if (file_exists($file)) {
 }
 $entri = array_reverse($entri);   // terbaru di atas
 
-// menampilkan (versi ringkas)
 foreach ($entri as $e) {
     echo "<b>" . htmlspecialchars($e[1]) . "</b> ";
     echo htmlspecialchars($e[2]) . "<br>";

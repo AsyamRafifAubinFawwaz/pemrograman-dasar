@@ -5,7 +5,6 @@ $mulai = "0";
 $panjang = "5";
 $errors = [];
 $hasil = [];
-
 // Proses form saat disubmit
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mulai = $_POST['mulai'] ?? "";
@@ -17,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             "min_range" => 1
         ]
     ];
-
     // 1. rapikan dan validasi
     $teks = trim($_POST['teks'] ?? "");
     if ($teks === "") {
@@ -34,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($panjang === "" || $p === false) {
         $errors[] = "Panjang harus berupa angka bulat positif.";
     }
-
     // 2. bila tidak ada error, olah teks
     if (empty($errors)) {
         $hasil = [
